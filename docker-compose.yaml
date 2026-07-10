@@ -1,0 +1,32 @@
+include:
+  - redpanda-compose.yaml
+services:
+  aggregator:
+    image: ghcr.io/isiscomputinggroup/kafka_event_aggregator:main
+    volumes:
+    - ./agg.toml:/agg.toml 
+    command: --config /agg.toml
+    depends_on: 
+    - redpanda-0
+    network_mode: host
+    restart: always
+
+  diag:
+    # use pr-xx here to pull a PR image for review purposes
+    image: ghcr.io/isiscomputinggroup/kafka_dae_diagnostics:pr-25
+    volumes:
+    - ./diag.toml:/diag.toml
+    command: --config /diag.toml --log-level DEBUG
+    depends_on: 
+    - redpanda-0
+    environment:
+      EPICS_PVAS_INTF_ADDR_LIST: 127.0.0.1
+    network_mode: host
+    restart: always
+
+  saluki:
+    image: ghcr.io/isiscomputinggroup/saluki:main
+    command: howl --veto-probability 0.3 --frames-per-run 10 localhost:19092 somemachine
+    depends_on: 
+    - redpanda-0
+    network_mode: host
