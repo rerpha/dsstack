@@ -1,0 +1,26 @@
+# The streaming control board's IP address
+board_ip = "192.168.1.250"
+
+# PV prefix of all PVs in this IOC
+pv_prefix = "TE:NDW1836:"
+
+# Kafka topic on which to listen for runInfo messages
+# (usually <instrument>_runInfo)
+runinfo_topic = "NDW1836_runInfo"
+sample_env_topic = "NDW1836sampleEnv"
+events_topic = "NDW1836_events"
+vetoes_topic = "NDW1836_vetoConfig"
+
+# Local IP to send to the streaming board so it responds thereafter
+local_ip = "192.168.1.17"
+
+# file to save state to
+state_file = "state.json"
+instrument_name = "NDW1836"
+poll_interval_s = 10.0
+
+board_xml="/board.xml"
+
+[kafka_producer]
+"bootstrap.servers" = "sarada.isis.cclrc.ac.uk:9092"
+"enable.idempotence" = "true"

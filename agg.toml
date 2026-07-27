@@ -1,8 +1,8 @@
 # Kafka topic to consume from.
-input_topic = 'somemachine_rawEvents'
+input_topic = 'ndw1836_rawEvents'
 
 # Kafka topic to write aggregated events to.
-output_topic = 'somemachine_events'
+output_topic = 'ndw1836_events'
 
 # Frequency at which the queue of frames is checked for expired frames (milliseconds).
 frame_queue_poll_interval_ms = 100
@@ -36,7 +36,7 @@ read_last_message_timeout_ms = 500
 
 # Kafka configuration parameters (producer)
 [kafka_producer]
-"bootstrap.servers" = "localhost:19092"
+"bootstrap.servers" = "sarada.isis.cclrc.ac.uk:9092"
 "enable.idempotence" = "true"
 "queue.buffering.max.messages" = "2147483647"
 "queue.buffering.max.kbytes" = "8388608"  # 8 GiB
@@ -45,7 +45,7 @@ read_last_message_timeout_ms = 500
 
 # Kafka configuration parameters (consumer)
 [kafka_consumer]
-"bootstrap.servers" = "localhost:19092"
+"bootstrap.servers" = "sarada.isis.cclrc.ac.uk:9092"
 "group.id" = "kafka-event-aggregator-somemachine"
 "enable.auto.commit" = "true"
 "auto.commit.interval.ms" = "5000"
